@@ -33,7 +33,7 @@ import { WidgetCheckoutPage } from "./pages/widget/WidgetCheckout";
 import { WidgetSuccessPage } from "./pages/widget/WidgetSuccess";
 import { FailPage } from "./pages/Fail";
 import Terms from "./pages/Terms.js";
-
+import FloatingAIButton from "./pages/FloatingAIButton";
 function App() {
   return (
     <Router>
@@ -81,6 +81,7 @@ function App() {
           <Route path="/terms" element={<Terms />} />
         </Route>
       </Routes>
+      <FloatingAIButton />
     </Router>
   );
 }
