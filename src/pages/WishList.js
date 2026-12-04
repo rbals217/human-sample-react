@@ -16,7 +16,7 @@ const Container = styled.div`
 const PageTitle = styled.h2`
   font-size: 22px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text);
   margin: 0 0 10px 0;
 `;
 
@@ -33,44 +33,44 @@ const GridContainer = styled.div`
 const EmptyBox = styled.div`
   text-align: center;
   padding: 60px 20px;
-  color: #64748b;
+  color: var(--text-2);
   font-size: 15px;
-  background: #f8fafc;
+  background: var(--surface);
   border-radius: 16px;
-  border: 1px dashed #cbd5e1;
+  border: 1px dashed var(--border);
   grid-column: 1 / -1;
 `;
 
 const ProductCard = styled.div`
   position: relative;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   height: 240px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
   cursor: pointer;
   user-select: none;
   transition: all 0.2s ease-in-out;
 
   &:hover {
     transform: translateY(-4px);
-    border-color: #c327eb;
-    box-shadow: 0 6px 16px rgba(195, 39, 235, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px var(--shadow);
   }
 
   .thumb {
     width: 100%;
     height: 120px;
-    background-color: #f1f5f9;
+    background-color: #292929;
     border-radius: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #64748b;
+    color: #aaaaaa;
     font-size: 14px;
     font-weight: 600;
   }
@@ -79,14 +79,14 @@ const ProductCard = styled.div`
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding-right: 70px; /* 하트 버튼과 겹치지 않도록 오른쪽 여백 추가 */
-    position: relative; /* 하트 버튼을 절대 위치로 배치하기 위해 부모 요소에 position 설정 */
+    padding-right: 70px;
+    position: relative;
   }
 
   .title {
     font-size: 14px;
     font-weight: 700;
-    color: #1e293b;
+    color: #ffffff;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -95,7 +95,7 @@ const ProductCard = styled.div`
   .price {
     font-size: 13px;
     font-weight: 600;
-    color: #c327eb;
+    color: #d1d1d1;
   }
 `;
 
@@ -103,9 +103,9 @@ const HeartButton = styled.button`
   position: absolute;
   bottom: 16px;
   right: 16px;
-  background-color: #f3e8ff;
-  color: #c327eb;
-  border: 1px solid #c327eb;
+  background-color: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 12px;
@@ -114,8 +114,14 @@ const HeartButton = styled.button`
   align-items: center;
   gap: 4px;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(195, 39, 235, 0.2);
-  transition: transform 0.1s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition:
+    transform 0.1s,
+    background-color 0.2s;
+
+  &:hover {
+    background-color: #333333;
+  }
 
   &:active {
     transform: scale(0.95);
@@ -138,11 +144,9 @@ export default function WishList() {
     }
   }, [navigate]);
 
-  // 로그인된 사용자 아이디 가져오기
   const currentUserId = localStorage.getItem("userId") || "guest";
   const storageKey = `wishlist_${currentUserId}`;
 
-  // 찜 목록 불러오기 함수
   const loadWishlist = () => {
     const savedWishlist = JSON.parse(localStorage.getItem(storageKey)) || [];
     setWishlistItems(savedWishlist);
@@ -151,30 +155,29 @@ export default function WishList() {
   useEffect(() => {
     loadWishlist();
 
-    // 다른 탭이나 컴포넌트에서 로컬스토리지 변경 시 실시간 동기화
     const handleStorageChange = (e) => {
       if (e.key === storageKey) {
         loadWishlist();
       }
     };
+
     window.addEventListener("storage", handleStorageChange);
     return () => window.removeEventListener("storage", handleStorageChange);
   }, [storageKey]);
 
-  // 찜 목록에서 하트 버튼을 눌러 개별 취소할 때
   const handleRemoveWish = (id, e) => {
     e.stopPropagation();
     const updatedWishlist = wishlistItems.filter((item) => item.id !== id);
     setWishlistItems(updatedWishlist);
     localStorage.setItem(storageKey, JSON.stringify(updatedWishlist));
 
-    // 커스텀 이벤트 발생시켜 동일 창 내의 ProductList에도 즉시 알림
     window.dispatchEvent(new Event("wishlistUpdated"));
   };
 
   return (
     <Container>
       <PageTitle>찜 목록 ({currentUserId}님)</PageTitle>
+
       <p
         style={{ fontSize: "14px", color: "#64748b", margin: "-5px 0 10px 0" }}
       >
@@ -190,6 +193,7 @@ export default function WishList() {
               onClick={() => navigate(`/reservation/detail/${item.id}`)}
             >
               <div className="thumb">상품 이미지</div>
+
               <div className="info-area">
                 <div className="title">{item.title}</div>
                 <div className="price">{item.price}</div>

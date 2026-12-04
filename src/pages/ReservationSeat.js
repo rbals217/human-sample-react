@@ -12,7 +12,7 @@ const Container = styled.div`
   margin: 0 auto;
   padding: 30px 20px 100px;
   box-sizing: border-box;
-  background-color: #f8f9fa;
+  background-color: var(--bg);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -22,20 +22,20 @@ const Container = styled.div`
 /* 상단 스크린 바 */
 const ScreenBox = styled.div`
   width: 100%;
-  background-color: #334155;
-  color: #ffffff;
+  background-color: var(--surface-2);
+  color: var(--text);
   text-align: center;
   padding: 12px;
   font-weight: 700;
   font-size: 15px;
   border-radius: 8px;
   letter-spacing: 2px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 6px var(--shadow);
 `;
 
 const GuideText = styled.p`
   font-size: 14px;
-  color: #64748b;
+  color: var(--text-2);
   margin: 0;
 `;
 
@@ -46,10 +46,10 @@ const SeatContainer = styled.div`
   gap: 12px;
   width: 100%;
   align-items: center;
-  background: #ffffff;
+  background: var(--surface);
   padding: 24px 16px;
   border-radius: 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
 `;
 
 const SeatRow = styled.div`
@@ -82,37 +82,37 @@ const SeatButton = styled.button`
   ${({ $status }) =>
     $status === "RESERVED" &&
     `
-      background-color: #cbd5e1;
-      color: #64748b;
-      box-shadow: none;
+      background-color: var(--surface-2);
+      color: var(--text-3);
+      border: 1px solid var(--border);
     `}
 
-  /* 3. 내가 선택한 좌석: 보라색 */
+  /* 3. 내가 선택한 좌석: 보라색*/
   ${({ $status, $isSelected }) =>
     $status === "AVAILABLE" &&
     $isSelected &&
     `
-      background-color: purple;
-      color: #ffffff;
-      box-shadow: 0 4px 10px rgba(195, 39, 235, 0.3);
+      background-color: var(--primary);
+      color: var(--text);
+      box-shadow: 0 4px 10px var(--border);
       transform: translateY(-2px);
     `}
 
-  /* 4. 선택 가능한 좌석: 흰색 */
+  /* 4. 선택 가능한 좌석:  */
   ${({ $status, $isSelected }) =>
     $status === "AVAILABLE" &&
     !$isSelected &&
     `
-      background-color: #ffffff;
-      color: #334155;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 6px var(--shadow);
 
       &:hover {
-        border-color: purple;
-        color: purple;
+        border-color: var(--primary);
+        color: var(--primary);
         transform: translateY(-2px);
-        box-shadow: 0 6px 12px rgba(195, 39, 235, 0.15);
+        box-shadow: 0 6px 12px var(--shadow);
       }
     `}
 `;
@@ -122,7 +122,7 @@ const LegendBox = styled.div`
   display: flex;
   gap: 16px;
   font-size: 12px;
-  color: #64748b;
+  color: var(--text-2);
   align-items: center;
   margin-top: 4px;
 
@@ -146,14 +146,14 @@ const SelectedInfoBox = styled.div`
   width: 100%;
   font-size: 15px;
   font-weight: 600;
-  color: #1e293b;
-  background: #ffffff;
+  color: var(--text);
+  background: var(--surface);
   padding: 16px;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 8px var(--shadow);
 
   span {
-    color: #c327eb;
+    color: var(--primary);
     font-weight: 700;
   }
 `;
